@@ -12,8 +12,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ven
 import makefun_bars  # noqa: E402
 
 PICKS = ("FARTCOIN", "POPCAT", "WIF", "RAY")
-TRAIL = 0.035
-REENTRY = 0.08
+# A place pays only for a top-10 PnL above buy-and-hold, so the exit is tuned for the right tail:
+# 7% leaves room for an ordinary hourly swing of four memecoins, and 12% asks a real turn before buying back.
+TRAIL = 0.07
+REENTRY = 0.12
 SLIPPAGE_BPS = 10_000  # always take the fill: an exit must happen, and a skipped entry costs more than a gap
 
 first = {}
